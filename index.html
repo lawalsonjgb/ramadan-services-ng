@@ -1234,22 +1234,65 @@
     <section id="view-admin" class="view space-y-5" hidden>
       <!-- Admin Lock Screen -->
       <div id="adm-lock" class="max-w-sm mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 my-6" hidden>
-        <div class="space-y-1 text-center">
-          <div class="w-11 h-11 rounded-xl badge-pri mx-auto flex items-center justify-center mb-2">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <!-- First-time Setup (shown until admin password is created on this browser) -->
+        <div id="adm-auth-setup" class="space-y-4">
+          <div class="space-y-1 text-center">
+            <div class="w-11 h-11 rounded-xl badge-pri mx-auto flex items-center justify-center mb-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 class="text-lg font-extrabold">Set Up Admin Login</h1>
+            <p class="text-xs text-[var(--muted-foreground)]">Create your admin password using the authorized admin email address.</p>
           </div>
-          <h1 class="text-lg font-extrabold">Admin Console Locked</h1>
-          <p class="text-xs text-[var(--muted-foreground)]">Enter your 4-digit staff PIN to manage requests, services, and settings.</p>
+          <form id="form-adm-setup" class="space-y-3" novalidate>
+            <div>
+              <label for="adm-setup-email" class="block text-xs font-semibold mb-1">Admin Email Address</label>
+              <input id="adm-setup-email" type="email" autocomplete="username" required placeholder="name@gmail.com" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+            </div>
+            <div>
+              <label for="adm-setup-pw" class="block text-xs font-semibold mb-1">New Password (8+ characters)</label>
+              <div class="flex gap-1.5">
+                <input id="adm-setup-pw" type="password" autocomplete="new-password" required minlength="8" placeholder="Create strong password" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                <button type="button" data-toggle-pw="adm-setup-pw" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
+              </div>
+            </div>
+            <div>
+              <label for="adm-setup-pw2" class="block text-xs font-semibold mb-1">Confirm Password</label>
+              <div class="flex gap-1.5">
+                <input id="adm-setup-pw2" type="password" autocomplete="new-password" required minlength="8" placeholder="Re-enter password" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                <button type="button" data-toggle-pw="adm-setup-pw2" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
+              </div>
+            </div>
+            <p id="adm-setup-err" class="text-xs text-[var(--error)]" hidden></p>
+            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Create Password &amp; Unlock</button>
+            <p class="text-xs text-center text-[var(--muted-foreground)]">Saved hashed locally in this browser. Only the authorized admin email is accepted.</p>
+          </form>
         </div>
-        <form id="form-adm-pin" class="space-y-3" novalidate>
-          <div>
-            <label for="adm-pin-input" class="sr-only">Admin PIN</label>
-            <input id="adm-pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••" class="w-full px-3 py-2.5 text-center tracking-widest font-mono text-base rounded-lg border border-[var(--border)] bg-[var(--content)]">
+
+        <!-- Returning Admin Login -->
+        <div id="adm-auth-login" class="space-y-4" hidden>
+          <div class="space-y-1 text-center">
+            <div class="w-11 h-11 rounded-xl badge-pri mx-auto flex items-center justify-center mb-2">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h1 class="text-lg font-extrabold">Admin Sign In</h1>
+            <p class="text-xs text-[var(--muted-foreground)]">Sign in with your authorized admin email and password to manage requests and settings.</p>
           </div>
-          <p id="adm-pin-err" class="text-xs text-[var(--error)] text-center" hidden>Incorrect PIN. Please try again.</p>
-          <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Unlock Dashboard</button>
-          <p class="text-xs text-center text-[var(--muted-foreground)]">Demo PIN: <strong class="font-mono text-[var(--foreground)]" id="adm-pin-hint">1234</strong> (editable in Settings)</p>
-        </form>
+          <form id="form-adm-login" class="space-y-3" novalidate>
+            <div>
+              <label for="adm-login-email" class="block text-xs font-semibold mb-1">Admin Email Address</label>
+              <input id="adm-login-email" type="email" autocomplete="username" required placeholder="name@gmail.com" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+            </div>
+            <div>
+              <label for="adm-login-pw" class="block text-xs font-semibold mb-1">Password</label>
+              <div class="flex gap-1.5">
+                <input id="adm-login-pw" type="password" autocomplete="current-password" required placeholder="••••••••" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                <button type="button" data-toggle-pw="adm-login-pw" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
+              </div>
+            </div>
+            <p id="adm-login-err" class="text-xs text-[var(--error)]" hidden></p>
+            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Sign In to Admin Dashboard</button>
+          </form>
+        </div>
       </div>
 
       <!-- Unlocked Admin App -->
@@ -1467,10 +1510,9 @@
               <div><label for="s-cohort" class="block text-xs font-semibold mb-1">Next Training Cohort</label><input id="s-cohort" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]"></div>
             </div>
             <div><label for="s-addr" class="block text-xs font-semibold mb-1">Office Address</label><input id="s-addr" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div><label for="s-hw" class="block text-xs font-semibold mb-1">Weekday Hours</label><input id="s-hw" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]"></div>
               <div><label for="s-hs" class="block text-xs font-semibold mb-1">Sunday Hours</label><input id="s-hs" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]"></div>
-              <div><label for="s-pin" class="block text-xs font-semibold mb-1">Admin Lock PIN</label><input id="s-pin" type="text" inputmode="numeric" maxlength="8" class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[var(--border)] bg-[var(--content)]"></div>
             </div>
             <div class="pt-3 border-t border-[var(--card-border)] space-y-3">
               <div>
@@ -1485,6 +1527,38 @@
               <div><label for="s-opay-inst" class="block text-xs font-semibold mb-1">Transfer Instructions</label><textarea id="s-opay-inst" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]"></textarea></div>
             </div>
             <button type="submit" class="px-4 py-2 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Save Settings</button>
+          </form>
+
+          <form id="form-adm-pw-change" class="mt-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3" novalidate>
+            <div>
+              <h2 class="font-bold text-base">Admin Login Security</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Admin access is restricted to <strong class="text-[var(--foreground)]">rdcjangebe@gmail.com</strong>. Update your password below (stored hashed in this browser).</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="adm-chg-cur" class="block text-xs font-semibold mb-1">Current Password</label>
+                <div class="flex gap-1.5">
+                  <input id="adm-chg-cur" type="password" autocomplete="current-password" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                  <button type="button" data-toggle-pw="adm-chg-cur" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
+                </div>
+              </div>
+              <div>
+                <label for="adm-chg-new" class="block text-xs font-semibold mb-1">New Password (8+ chars)</label>
+                <div class="flex gap-1.5">
+                  <input id="adm-chg-new" type="password" autocomplete="new-password" minlength="8" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                  <button type="button" data-toggle-pw="adm-chg-new" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
+                </div>
+              </div>
+              <div>
+                <label for="adm-chg-new2" class="block text-xs font-semibold mb-1">Confirm New Password</label>
+                <div class="flex gap-1.5">
+                  <input id="adm-chg-new2" type="password" autocomplete="new-password" minlength="8" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+                  <button type="button" data-toggle-pw="adm-chg-new2" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
+                </div>
+              </div>
+            </div>
+            <p id="adm-chg-err" class="text-xs text-[var(--error)]" hidden></p>
+            <button type="submit" class="px-4 py-2 rounded-lg text-sm font-bold border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Update Admin Password</button>
           </form>
         </div>
       </div>
@@ -1814,8 +1888,7 @@
           opayBank: "OPay",
           opayAccountNumber: "8034567890",
           opayAccountName: "Ramadan Digital & General Services",
-          opayInstructions: "Transfer the exact amount to our OPay account, use your Ref ID as narration, then click 'I Have Sent' below.",
-          adminPin: "1234"
+          opayInstructions: "Transfer the exact amount to our OPay account, use your Ref ID as narration, then click 'I Have Sent' below."
         },
         pricing: {
           airtimeDiscPct: 2,
@@ -1867,7 +1940,8 @@
         },
         extraBanks: [],
         customers: [],
-        currentCustomerId: null
+        currentCustomerId: null,
+        adminAuth: null
       };
 
       const NETWORKS = [
@@ -1940,11 +2014,21 @@
       const VALID_ROUTES = ["home","bvn-nin","vtu","pos","cafe","accounts","sim","training","track","contact","customer","admin"];
       const CHART_COLORS = ["var(--chart-1)","var(--chart-2)","var(--chart-3)","var(--chart-4)","var(--chart-5)","var(--chart-6)","var(--primary)"];
 
+      const ADMIN_EMAIL = "rdcjangebe@gmail.com";
       const mergeState = (raw) => {
         const d = JSON.parse(JSON.stringify(DEFAULTS));
         if (!raw || typeof raw !== "object") return d;
+        const cleanSettings = { ...d.settings, ...(raw.settings || {}) };
+        delete cleanSettings.adminPin;
+        const rawAuth = raw.adminAuth;
+        const validAuth = rawAuth && typeof rawAuth === "object" &&
+          String(rawAuth.email || "").toLowerCase() === ADMIN_EMAIL &&
+          typeof rawAuth.salt === "string" && rawAuth.salt.length > 0 &&
+          typeof rawAuth.passwordHash === "string" && rawAuth.passwordHash.length === 64
+          ? { email: ADMIN_EMAIL, salt: rawAuth.salt, passwordHash: rawAuth.passwordHash, updatedAt: rawAuth.updatedAt || "" }
+          : null;
         return {
-          settings: { ...d.settings, ...(raw.settings || {}) },
+          settings: cleanSettings,
           pricing: {
             ...d.pricing,
             ...(raw.pricing || {}),
@@ -1967,7 +2051,8 @@
           bankLinks: { ...d.bankLinks, ...(raw.bankLinks && typeof raw.bankLinks === "object" ? raw.bankLinks : {}) },
           extraBanks: Array.isArray(raw.extraBanks) ? raw.extraBanks : [],
           customers: Array.isArray(raw.customers) ? raw.customers : [],
-          currentCustomerId: raw.currentCustomerId || null
+          currentCustomerId: raw.currentCustomerId || null,
+          adminAuth: validAuth
         };
       };
 
@@ -2124,6 +2209,31 @@
 
       const hashPassword = async (pw) => sha256Hex(`rdg_v1:${pw}`);
 
+      let admFailCount = 0, admLockUntil = 0;
+      const makeSalt = () => {
+        try {
+          const buf = new Uint8Array(16);
+          crypto.getRandomValues(buf);
+          return Array.from(buf).map(b => b.toString(16).padStart(2, "0")).join("");
+        } catch {
+          return sha256Hex(`${Date.now()}:${Math.random()}`).slice(0, 32);
+        }
+      };
+      const hashAdminPassword = (salt, pw) => sha256Hex(`rdg_adm_v1:${salt}:${pw}`);
+      const safeEq = (a, b) => {
+        if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        return diff === 0;
+      };
+      const syncAdminAuthView = () => {
+        const hasAuth = !!(state.adminAuth && state.adminAuth.email === ADMIN_EMAIL && state.adminAuth.salt && state.adminAuth.passwordHash);
+        const setupEl = document.getElementById("adm-auth-setup");
+        const loginEl = document.getElementById("adm-auth-login");
+        if (setupEl) setupEl.hidden = hasAuth;
+        if (loginEl) loginEl.hidden = !hasAuth;
+      };
+
       const getCurrentCustomer = () => {
         if (!state.currentCustomerId) return null;
         return state.customers.find(c => c.id === state.currentCustomerId) || null;
@@ -2196,13 +2306,12 @@
         document.getElementById("ct-wa-a").href = wa;
         document.getElementById("ct-phone-a").href = `tel:${String(s.phone).replace(/[^\d+]/g,"")}`;
         document.getElementById("ct-email-a").href = `mailto:${s.email}`;
-        document.getElementById("adm-pin-hint").textContent = s.adminPin || "1234";
 
         // Admin Settings form fields
         const map = {
           "s-bname":"businessName","s-short":"shortName","s-tag":"tagline","s-announce":"announcement",
           "s-phone":"phone","s-wa":"whatsapp","s-agent":"agentCode","s-email":"email",
-          "s-cohort":"trainingCohort","s-addr":"address","s-hw":"hoursWeekday","s-hs":"hoursSunday","s-pin":"adminPin",
+          "s-cohort":"trainingCohort","s-addr":"address","s-hw":"hoursWeekday","s-hs":"hoursSunday",
           "s-opay-bank":"opayBank","s-opay-num":"opayAccountNumber","s-opay-name":"opayAccountName","s-opay-inst":"opayInstructions"
         };
         Object.entries(map).forEach(([id,k]) => { const el = document.getElementById(id); if (el) el.value = s[k] ?? ""; });
@@ -3023,7 +3132,7 @@
       const renderAdmin = () => {
         document.getElementById("adm-lock").hidden = admUnlocked;
         document.getElementById("adm-app").hidden = !admUnlocked;
-        if (!admUnlocked) return;
+        if (!admUnlocked) { syncAdminAuthView(); return; }
 
         const total = state.requests.length;
         const pending = state.requests.filter(r => r.status === "Pending").length;
@@ -3552,23 +3661,116 @@
         }
       });
 
-      // Admin Lock / Unlock
-      document.getElementById("form-adm-pin").addEventListener("submit", (e) => {
+      // Admin Email + Password Setup, Login & Lock
+      const showAdmErr = (id, msg) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.hidden = !msg;
+      };
+      document.getElementById("form-adm-setup").addEventListener("submit", (e) => {
         e.preventDefault();
-        const entered = document.getElementById("adm-pin-input").value.trim();
-        const expected = String(state.settings.adminPin || "1234").trim();
-        if (entered === expected) {
-          admUnlocked = true;
-          document.getElementById("adm-pin-err").hidden = true;
-          document.getElementById("adm-pin-input").value = "";
-          renderAdmin();
-        } else {
-          document.getElementById("adm-pin-err").hidden = false;
-          document.getElementById("adm-pin-input").select();
+        showAdmErr("adm-setup-err", "");
+        const email = document.getElementById("adm-setup-email").value.trim().toLowerCase();
+        const pw = document.getElementById("adm-setup-pw").value;
+        const pw2 = document.getElementById("adm-setup-pw2").value;
+        if (email !== ADMIN_EMAIL) {
+          showAdmErr("adm-setup-err", "Unauthorized email. Only the registered admin email is allowed.");
+          document.getElementById("adm-setup-email").focus();
+          return;
         }
+        if (pw.length < 8) {
+          showAdmErr("adm-setup-err", "Password must be at least 8 characters long.");
+          document.getElementById("adm-setup-pw").focus();
+          return;
+        }
+        if (pw !== pw2) {
+          showAdmErr("adm-setup-err", "Passwords do not match. Please re-enter them.");
+          document.getElementById("adm-setup-pw2").focus();
+          return;
+        }
+        const salt = makeSalt();
+        state.adminAuth = { email: ADMIN_EMAIL, salt, passwordHash: hashAdminPassword(salt, pw), updatedAt: nowStr() };
+        save();
+        admFailCount = 0;
+        admLockUntil = 0;
+        admUnlocked = true;
+        e.target.reset();
+        renderAdmin();
+        toast("Admin password created & dashboard unlocked");
+      });
+      document.getElementById("form-adm-login").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showAdmErr("adm-login-err", "");
+        if (Date.now() < admLockUntil) {
+          const secs = Math.ceil((admLockUntil - Date.now()) / 1000);
+          showAdmErr("adm-login-err", `Too many failed attempts. Please wait ${secs}s and try again.`);
+          return;
+        }
+        const email = document.getElementById("adm-login-email").value.trim().toLowerCase();
+        const pw = document.getElementById("adm-login-pw").value;
+        if (email !== ADMIN_EMAIL) {
+          showAdmErr("adm-login-err", "Unauthorized email address.");
+          document.getElementById("adm-login-email").focus();
+          return;
+        }
+        const auth = state.adminAuth;
+        if (!auth || !auth.salt || !auth.passwordHash) {
+          syncAdminAuthView();
+          return;
+        }
+        const actual = hashAdminPassword(auth.salt, pw);
+        if (safeEq(actual, auth.passwordHash)) {
+          admFailCount = 0;
+          admLockUntil = 0;
+          admUnlocked = true;
+          e.target.reset();
+          renderAdmin();
+          toast("Signed in to Admin Console");
+        } else {
+          admFailCount += 1;
+          if (admFailCount >= 5) {
+            admFailCount = 0;
+            admLockUntil = Date.now() + 30000;
+            showAdmErr("adm-login-err", "Too many failed attempts. Try again in 30 seconds.");
+          } else {
+            showAdmErr("adm-login-err", `Incorrect password. (${5 - admFailCount} attempt(s) remaining)`);
+          }
+          document.getElementById("adm-login-pw").select();
+        }
+      });
+      document.getElementById("form-adm-pw-change").addEventListener("submit", (e) => {
+        e.preventDefault();
+        showAdmErr("adm-chg-err", "");
+        const cur = document.getElementById("adm-chg-cur").value;
+        const next = document.getElementById("adm-chg-new").value;
+        const next2 = document.getElementById("adm-chg-new2").value;
+        const auth = state.adminAuth;
+        if (!auth || !safeEq(hashAdminPassword(auth.salt, cur), auth.passwordHash)) {
+          showAdmErr("adm-chg-err", "Current password is incorrect.");
+          document.getElementById("adm-chg-cur").focus();
+          return;
+        }
+        if (next.length < 8) {
+          showAdmErr("adm-chg-err", "New password must be at least 8 characters long.");
+          document.getElementById("adm-chg-new").focus();
+          return;
+        }
+        if (next !== next2) {
+          showAdmErr("adm-chg-err", "New passwords do not match.");
+          document.getElementById("adm-chg-new2").focus();
+          return;
+        }
+        const salt = makeSalt();
+        state.adminAuth = { email: ADMIN_EMAIL, salt, passwordHash: hashAdminPassword(salt, next), updatedAt: nowStr() };
+        save();
+        e.target.reset();
+        toast("Admin password updated");
       });
       document.getElementById("adm-lock-btn").addEventListener("click", () => {
         admUnlocked = false;
+        showAdmErr("adm-login-err", "");
+        showAdmErr("adm-setup-err", "");
         renderAdmin();
         toast("Admin console locked");
       });
@@ -3650,8 +3852,6 @@
         s.opayAccountNumber = document.getElementById("s-opay-num").value.trim();
         s.opayAccountName = document.getElementById("s-opay-name").value.trim();
         s.opayInstructions = document.getElementById("s-opay-inst").value.trim();
-        const pin = document.getElementById("s-pin").value.trim();
-        if (pin) s.adminPin = pin;
         save(); syncSettings(); toast("Settings & OPay details saved");
       });
       document.getElementById("adm-csv").addEventListener("click", () => {
@@ -3687,8 +3887,10 @@
         e.target.value = "";
       });
       document.getElementById("adm-reset").addEventListener("click", () => {
-        askConfirm("Reset Demo Data", "This will restore default requests, services, pricing, online forms, bank links, and settings.", () => {
+        askConfirm("Reset Demo Data", "This will restore default requests, services, pricing, online forms, bank links, and settings. Your admin login will be kept.", () => {
+          const keepAuth = state.adminAuth;
           state = mergeState(null);
+          state.adminAuth = keepAuth;
           save(); syncSettings(); renderHome(); renderStatic(); renderCafeForms(); renderBankLinkInputs(); renderVtu(); calcCafe(); calcRc(); renderAdmin(); updateAuthUI(); toast("Demo data reset");
         });
       });
