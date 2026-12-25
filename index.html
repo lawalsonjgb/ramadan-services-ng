@@ -1234,63 +1234,46 @@
     <section id="view-admin" class="view space-y-5" hidden>
       <!-- Admin Lock Screen -->
       <div id="adm-lock" class="max-w-sm mx-auto bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 my-6" hidden>
-        <!-- First-time Setup (shown until admin password is created on this browser) -->
-        <div id="adm-auth-setup" class="space-y-4">
+        <!-- Step 1: Enter authorized admin email -->
+        <div id="adm-otp-step1" class="space-y-4">
           <div class="space-y-1 text-center">
             <div class="w-11 h-11 rounded-xl badge-pri mx-auto flex items-center justify-center mb-2">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
-            <h1 class="text-lg font-extrabold">Set Up Admin Login</h1>
-            <p class="text-xs text-[var(--muted-foreground)]">Create your admin password using the authorized admin email address.</p>
+            <h1 class="text-lg font-extrabold">Admin OTP Sign In</h1>
+            <p class="text-xs text-[var(--muted-foreground)]">Enter your authorized admin email. We will send a 6-digit verification code to your inbox.</p>
           </div>
-          <form id="form-adm-setup" class="space-y-3" novalidate>
+          <form id="form-adm-otp-req" class="space-y-3" novalidate>
             <div>
-              <label for="adm-setup-email" class="block text-xs font-semibold mb-1">Admin Email Address</label>
-              <input id="adm-setup-email" type="email" autocomplete="username" required placeholder="name@gmail.com" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <label for="adm-otp-email" class="block text-xs font-semibold mb-1">Admin Email Address</label>
+              <input id="adm-otp-email" type="email" autocomplete="email" required placeholder="name@gmail.com" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
             </div>
-            <div>
-              <label for="adm-setup-pw" class="block text-xs font-semibold mb-1">New Password (8+ characters)</label>
-              <div class="flex gap-1.5">
-                <input id="adm-setup-pw" type="password" autocomplete="new-password" required minlength="8" placeholder="Create strong password" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
-                <button type="button" data-toggle-pw="adm-setup-pw" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
-              </div>
-            </div>
-            <div>
-              <label for="adm-setup-pw2" class="block text-xs font-semibold mb-1">Confirm Password</label>
-              <div class="flex gap-1.5">
-                <input id="adm-setup-pw2" type="password" autocomplete="new-password" required minlength="8" placeholder="Re-enter password" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
-                <button type="button" data-toggle-pw="adm-setup-pw2" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
-              </div>
-            </div>
-            <p id="adm-setup-err" class="text-xs text-[var(--error)]" hidden></p>
-            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Create Password &amp; Unlock</button>
-            <p class="text-xs text-center text-[var(--muted-foreground)]">Saved hashed locally in this browser. Only the authorized admin email is accepted.</p>
+            <p id="adm-otp-err" class="text-xs text-[var(--error)]" hidden></p>
+            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Send 6-Digit OTP</button>
+            <p class="text-xs text-center text-[var(--muted-foreground)]">Protected by Google Apps Script server verification.</p>
           </form>
         </div>
 
-        <!-- Returning Admin Login -->
-        <div id="adm-auth-login" class="space-y-4" hidden>
+        <!-- Step 2: Enter 6-digit OTP -->
+        <div id="adm-otp-step2" class="space-y-4" hidden>
           <div class="space-y-1 text-center">
             <div class="w-11 h-11 rounded-xl badge-pri mx-auto flex items-center justify-center mb-2">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             </div>
-            <h1 class="text-lg font-extrabold">Admin Sign In</h1>
-            <p class="text-xs text-[var(--muted-foreground)]">Sign in with your authorized admin email and password to manage requests and settings.</p>
+            <h1 class="text-lg font-extrabold">Enter OTP Code</h1>
+            <p class="text-xs text-[var(--muted-foreground)]">Check the 6-digit code sent to <strong id="adm-otp-sent-to" class="text-[var(--foreground)]"></strong> (expires in 10 minutes).</p>
           </div>
-          <form id="form-adm-login" class="space-y-3" novalidate>
+          <form id="form-adm-otp-verify" class="space-y-3" novalidate>
             <div>
-              <label for="adm-login-email" class="block text-xs font-semibold mb-1">Admin Email Address</label>
-              <input id="adm-login-email" type="email" autocomplete="username" required placeholder="name@gmail.com" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
+              <label for="adm-otp-code" class="sr-only">6-digit OTP code</label>
+              <input id="adm-otp-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" class="w-full px-3 py-2.5 text-center tracking-[0.4em] font-mono text-lg rounded-lg border border-[var(--border)] bg-[var(--content)]">
             </div>
-            <div>
-              <label for="adm-login-pw" class="block text-xs font-semibold mb-1">Password</label>
-              <div class="flex gap-1.5">
-                <input id="adm-login-pw" type="password" autocomplete="current-password" required placeholder="••••••••" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
-                <button type="button" data-toggle-pw="adm-login-pw" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
-              </div>
+            <p id="adm-otp-err2" class="text-xs text-[var(--error)] text-center" hidden></p>
+            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Verify &amp; Unlock Dashboard</button>
+            <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-[var(--card-border)]">
+              <button type="button" id="adm-otp-back" class="font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]">← Change email</button>
+              <button type="button" id="adm-otp-resend" class="font-semibold text-[var(--primary)] hover:underline disabled:opacity-50">Resend OTP</button>
             </div>
-            <p id="adm-login-err" class="text-xs text-[var(--error)]" hidden></p>
-            <button type="submit" class="w-full py-2.5 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Sign In to Admin Dashboard</button>
           </form>
         </div>
       </div>
@@ -1299,17 +1282,18 @@
       <div id="adm-app" class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Management Console</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Live Cloud Console</p>
             <h1 class="text-xl sm:text-2xl font-extrabold">Admin Dashboard</h1>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="adm-refresh" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Refresh</button>
             <button type="button" id="adm-csv" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Export CSV</button>
             <button type="button" id="adm-backup" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">Backup JSON</button>
             <label class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] cursor-pointer">
               Restore
               <input id="adm-restore" type="file" accept="application/json" class="sr-only">
             </label>
-            <button type="button" id="adm-reset" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--warning)]">Reset Demo</button>
+            <button type="button" id="adm-reset" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--warning)]">Defaults</button>
             <button type="button" id="adm-lock-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)]">Lock</button>
           </div>
         </div>
@@ -1529,37 +1513,18 @@
             <button type="submit" class="px-4 py-2 rounded-lg text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Save Settings</button>
           </form>
 
-          <form id="form-adm-pw-change" class="mt-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3" novalidate>
+          <div class="mt-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
             <div>
-              <h2 class="font-bold text-base">Admin Login Security</h2>
-              <p class="text-xs text-[var(--muted-foreground)]">Admin access is restricted to <strong class="text-[var(--foreground)]">rdcjangebe@gmail.com</strong>. Update your password below (stored hashed in this browser).</p>
+              <h2 class="font-bold text-base">Admin Login Security &amp; Cloud Sync</h2>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                Admin access is secured by a server-verified <strong>6-digit Email OTP</strong> sent exclusively to <strong class="text-[var(--foreground)]">rdcjangebe@gmail.com</strong> (via Google Apps Script &amp; Google Sheets). Codes expire after 10 minutes; verified sessions last up to 6 hours.
+              </p>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label for="adm-chg-cur" class="block text-xs font-semibold mb-1">Current Password</label>
-                <div class="flex gap-1.5">
-                  <input id="adm-chg-cur" type="password" autocomplete="current-password" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
-                  <button type="button" data-toggle-pw="adm-chg-cur" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
-                </div>
-              </div>
-              <div>
-                <label for="adm-chg-new" class="block text-xs font-semibold mb-1">New Password (8+ chars)</label>
-                <div class="flex gap-1.5">
-                  <input id="adm-chg-new" type="password" autocomplete="new-password" minlength="8" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
-                  <button type="button" data-toggle-pw="adm-chg-new" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
-                </div>
-              </div>
-              <div>
-                <label for="adm-chg-new2" class="block text-xs font-semibold mb-1">Confirm New Password</label>
-                <div class="flex gap-1.5">
-                  <input id="adm-chg-new2" type="password" autocomplete="new-password" minlength="8" class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--content)]">
-                  <button type="button" data-toggle-pw="adm-chg-new2" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] shrink-0">Show</button>
-                </div>
-              </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="adm-sync-cloud" class="px-4 py-2 rounded-lg text-xs font-bold border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Sync Storefront to Sheet</button>
+              <button type="button" id="adm-sec-logout" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] hover:border-[var(--error)]">Sign Out &amp; Lock</button>
             </div>
-            <p id="adm-chg-err" class="text-xs text-[var(--error)]" hidden></p>
-            <button type="submit" class="px-4 py-2 rounded-lg text-sm font-bold border border-[var(--primary)] text-[var(--primary)] bg-[var(--card)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition">Update Admin Password</button>
-          </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1847,7 +1812,7 @@
 
   <script>
     (() => {
-      const KEY = "ramadan_digital_v2";
+      const KEY = "ramadan_digital_v3";
       const LEGACY_KEY = "ramadan_digital_preview_v1";
       const esc = (v) => String(v ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
       const ngn = (n) => "₦" + Number(n || 0).toLocaleString("en-NG");
@@ -1913,14 +1878,7 @@
           { id:"s7", title:"Digital Skills Training", category:"Digital Training", route:"training", priceLabel:"From ₦15,000", description:"Computer basics, MS Office, Canva, Excel & web design.", active:true },
           { id:"s8", title:"General Enquiries", category:"Contact", route:"contact", priceLabel:"Walk-in / Chat", description:"Direct phone, WhatsApp & email help desk.", active:true }
         ],
-        requests: [
-          { id:"RDG-2026-1048", date:"2026-12-22 14:20", customer:"Amina Yusuf", phone:"08037124419", category:"BVN & NIN", service:"NIN Improved Plastic Slip", amount:2500, status:"Pending", paymentStatus:"Awaiting Verification", paymentMethod:"OPay", paymentRef:"Amina Yusuf · Ref: 1000042612", paymentDate:"2026-12-22 14:24", details:"Plastic/improved NIN slip for passport renewal.", notes:"Ready for walk-in capture verification." },
-          { id:"RDG-2026-1047", date:"2026-12-22 13:45", customer:"Chinedu Okafor", phone:"08142908832", category:"POS", service:"Android Smart POS Request", amount:25000, status:"In Progress", paymentStatus:"Verified", paymentMethod:"OPay", paymentRef:"Chinedu Okafor", paymentDate:"2026-12-22 13:50", details:"Shop at Central Market, Moniepoint preferred.", notes:"KYC verified, terminal allocation underway." },
-          { id:"RDG-2026-1046", date:"2026-12-22 12:15", customer:"Ibrahim Musa", phone:"08065510921", category:"VTU", service:"MTN 5 GB Data (CG)", amount:1400, status:"Completed", paymentStatus:"Verified", paymentMethod:"OPay", paymentRef:"Ibrahim Musa", paymentDate:"2026-12-22 12:16", details:"Data bundle top-up.", notes:"Delivered successfully." },
-          { id:"RDG-2026-1045", date:"2026-12-22 11:02", customer:"Fatima Bello", phone:"09031187745", category:"Digital Training", service:"Microsoft Office Suite", amount:25000, status:"Pending", paymentStatus:"Unpaid", paymentMethod:"OPay", paymentRef:"", paymentDate:"", details:"Preferred schedule: Afternoon.", notes:"" },
-          { id:"RDG-2026-1044", date:"2026-12-21 17:40", customer:"Tunde Adeyemi", phone:"08093346201", category:"Internet Café", service:"Color Print (12 pgs × 2)", amount:7000, status:"Completed", paymentStatus:"Verified", paymentMethod:"OPay", paymentRef:"Tunde Adeyemi", paymentDate:"2026-12-21 17:42", details:"Spiral binding pickup.", notes:"Collected at desk." },
-          { id:"RDG-2026-1043", date:"2026-12-21 15:18", customer:"Grace Eze", phone:"07064421980", category:"Account Opening", service:"OPay Tier 3 Upgrade", amount:0, status:"In Progress", paymentStatus:"N/A", paymentMethod:"", paymentRef:"", paymentDate:"", details:"Merchant upgrade enquiry.", notes:"Bring utility bill tomorrow." }
-        ],
+        requests: [],
         onlineForms: [
           { id:"f1", title:"JAMB UTME / DE Registration", category:"Exam", deadline:"Feb 28, 2027", fee:"₦2,000 service fee", status:"Open", url:"", note:"Bring your 11-digit NIN, active email, phone number & O'Level details for profile code and registration." },
           { id:"f2", title:"NIN Modification & Validation Portal", category:"Identity", deadline:"Ongoing", fee:"₦1,500 – ₦5,000", status:"Open", url:"", note:"Name, DOB, phone or address correction and validation clearance guidance at our desk." },
@@ -1940,8 +1898,7 @@
         },
         extraBanks: [],
         customers: [],
-        currentCustomerId: null,
-        adminAuth: null
+        currentCustomerId: null
       };
 
       const NETWORKS = [
@@ -2020,13 +1977,6 @@
         if (!raw || typeof raw !== "object") return d;
         const cleanSettings = { ...d.settings, ...(raw.settings || {}) };
         delete cleanSettings.adminPin;
-        const rawAuth = raw.adminAuth;
-        const validAuth = rawAuth && typeof rawAuth === "object" &&
-          String(rawAuth.email || "").toLowerCase() === ADMIN_EMAIL &&
-          typeof rawAuth.salt === "string" && rawAuth.salt.length > 0 &&
-          typeof rawAuth.passwordHash === "string" && rawAuth.passwordHash.length === 64
-          ? { email: ADMIN_EMAIL, salt: rawAuth.salt, passwordHash: rawAuth.passwordHash, updatedAt: rawAuth.updatedAt || "" }
-          : null;
         return {
           settings: cleanSettings,
           pricing: {
@@ -2051,8 +2001,7 @@
           bankLinks: { ...d.bankLinks, ...(raw.bankLinks && typeof raw.bankLinks === "object" ? raw.bankLinks : {}) },
           extraBanks: Array.isArray(raw.extraBanks) ? raw.extraBanks : [],
           customers: Array.isArray(raw.customers) ? raw.customers : [],
-          currentCustomerId: raw.currentCustomerId || null,
-          adminAuth: validAuth
+          currentCustomerId: raw.currentCustomerId || null
         };
       };
 
@@ -2207,37 +2156,122 @@
         return H.map(x => x.toString(16).padStart(8, "0")).join("");
       };
 
-      const hashPassword = async (pw) => sha256Hex(`rdg_v1:${pw}`);
+      const API_URL = "https://script.google.com/macros/s/AKfycbwFn7Lklb8HOLwBIs5wYfGam0eFiYSSqngyOGDMV-7-E3BkNtyqLP6ZFZrLZlZzQxG2/exec";
+      const ADM_TOKEN_KEY = "ramadan_adm_token_v1";
+      const CUST_TOKEN_KEY = "ramadan_cust_token_v1";
+      let adminToken = "";
+      let customerToken = "";
+      let currentCustomer = null;
+      let trackedCache = [];
+      try {
+        adminToken = localStorage.getItem(ADM_TOKEN_KEY) || "";
+        customerToken = localStorage.getItem(CUST_TOKEN_KEY) || "";
+      } catch {}
 
-      let admFailCount = 0, admLockUntil = 0;
-      const makeSalt = () => {
+      const api = async (action, payload = {}) => {
         try {
-          const buf = new Uint8Array(16);
-          crypto.getRandomValues(buf);
-          return Array.from(buf).map(b => b.toString(16).padStart(2, "0")).join("");
+          const body = { action, ...payload };
+          if ((action.startsWith("admin_") || action === "verify_session" || action === "logout") && adminToken && !body.token) {
+            body.token = adminToken;
+          }
+          if ((action.startsWith("customer_") || action === "create_request") && customerToken && !body.customerToken) {
+            body.customerToken = customerToken;
+          }
+          const resp = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            redirect: "follow",
+            body: JSON.stringify(body)
+          });
+          const data = await resp.json();
+          return data && typeof data === "object" ? data : { ok: false, error: "Invalid server response." };
         } catch {
-          return sha256Hex(`${Date.now()}:${Math.random()}`).slice(0, 32);
+          return { ok: false, error: "Network error. Please check your internet connection." };
         }
       };
-      const hashAdminPassword = (salt, pw) => sha256Hex(`rdg_adm_v1:${salt}:${pw}`);
-      const safeEq = (a, b) => {
-        if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
-        let diff = 0;
-        for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-        return diff === 0;
+
+      const findReqById = (id) => {
+        if (!id) return null;
+        return state.requests.find(x => x.id === id) || trackedCache.find(x => x.id === id) || null;
+      };
+      const upsertReq = (req) => {
+        if (!req || !req.id) return;
+        const i = state.requests.findIndex(x => x.id === req.id);
+        if (i >= 0) state.requests[i] = req;
+        else state.requests.unshift(req);
+        const j = trackedCache.findIndex(x => x.id === req.id);
+        if (j >= 0) trackedCache[j] = req;
+      };
+      const applyCloudConfig = (cfg) => {
+        if (!cfg || typeof cfg !== "object") return;
+        if (cfg.settings && typeof cfg.settings === "object") {
+          const s = { ...DEFAULTS.settings, ...cfg.settings };
+          delete s.adminPin;
+          state.settings = s;
+        }
+        if (cfg.pricing && typeof cfg.pricing === "object") {
+          state.pricing = { ...DEFAULTS.pricing, ...cfg.pricing, cafe: { ...DEFAULTS.pricing.cafe, ...(cfg.pricing.cafe || {}) } };
+        }
+        if (Array.isArray(cfg.services) && cfg.services.length) state.services = cfg.services;
+        if (Array.isArray(cfg.onlineForms)) state.onlineForms = cfg.onlineForms;
+        if (cfg.bankLinks && typeof cfg.bankLinks === "object") state.bankLinks = { ...DEFAULTS.bankLinks, ...cfg.bankLinks };
+        if (Array.isArray(cfg.extraBanks)) state.extraBanks = cfg.extraBanks;
+        save();
+        syncSettings(); renderHome(); renderStatic(); renderCafeForms(); renderBankLinkInputs(); renderVtu(); calcCafe(); calcRc();
+      };
+      const handleAdminErr = (res) => {
+        if (res && res.ok) return false;
+        if (res && res.authExpired) {
+          adminToken = "";
+          admUnlocked = false;
+          try { localStorage.removeItem(ADM_TOKEN_KEY); } catch {}
+          renderAdmin();
+          toast("Admin session expired. Sign in again with OTP.", "error");
+        } else {
+          toast((res && res.error) || "Could not save to server.", "error");
+        }
+        return true;
+      };
+      const saveConfigKey = async (key, value) => {
+        if (!admUnlocked || !adminToken) return false;
+        const res = await api("admin_save_config", { key, value });
+        return !handleAdminErr(res);
+      };
+      const loadAdminData = async (silent = false) => {
+        if (!adminToken) return;
+        const res = await api("admin_get_data");
+        if (handleAdminErr(res)) return;
+        if (Array.isArray(res.requests)) state.requests = res.requests;
+        if (Array.isArray(res.customers)) state.customers = res.customers;
+        if (res.config) applyCloudConfig(res.config);
+        save(); updateBadge(); renderAdmin();
+        if (!silent) toast(`Synced ${state.requests.length} order(s)`);
+      };
+      const refreshCustomerSession = async () => {
+        if (!customerToken) return;
+        const res = await api("customer_me");
+        if (res.ok && res.customer) {
+          currentCustomer = res.customer;
+          state.currentCustomerId = res.customer.id;
+          if (Array.isArray(res.orders)) {
+            res.orders.forEach(o => upsertReq(o));
+          }
+          save(); updateAuthUI();
+        } else {
+          customerToken = "";
+          currentCustomer = null;
+          state.currentCustomerId = null;
+          try { localStorage.removeItem(CUST_TOKEN_KEY); } catch {}
+          updateAuthUI();
+        }
       };
       const syncAdminAuthView = () => {
-        const hasAuth = !!(state.adminAuth && state.adminAuth.email === ADMIN_EMAIL && state.adminAuth.salt && state.adminAuth.passwordHash);
-        const setupEl = document.getElementById("adm-auth-setup");
-        const loginEl = document.getElementById("adm-auth-login");
-        if (setupEl) setupEl.hidden = hasAuth;
-        if (loginEl) loginEl.hidden = !hasAuth;
+        const s1 = document.getElementById("adm-otp-step1");
+        const s2 = document.getElementById("adm-otp-step2");
+        if (s1 && s2 && s1.hidden && s2.hidden) s1.hidden = false;
       };
 
-      const getCurrentCustomer = () => {
-        if (!state.currentCustomerId) return null;
-        return state.customers.find(c => c.id === state.currentCustomerId) || null;
-      };
+      const getCurrentCustomer = () => currentCustomer;
 
       const getAllBanks = () => {
         const extra = Array.isArray(state.extraBanks) ? state.extraBanks : [];
@@ -2270,8 +2304,8 @@
             if (b.closest("#main-nav")) b.scrollIntoView({ behavior:"smooth", inline:"center", block:"nearest" });
           } else b.removeAttribute("aria-current");
         });
-        if (r === "admin") renderAdmin();
-        if (r === "customer") updateAuthUI();
+        if (r === "admin") { renderAdmin(); if (admUnlocked && adminToken) loadAdminData(true); }
+        if (r === "customer") { updateAuthUI(); if (customerToken) refreshCustomerSession(); }
         if (r === "cafe") renderCafeForms();
         if (r === "accounts") { renderBanks(); renderBankLinkInputs(); syncAccSelfLink(); }
         if (r === "track") renderTrackSamples();
@@ -3040,21 +3074,26 @@
         document.getElementById("dlg-wa").href = `https://wa.me/${String(s.whatsapp).replace(/\D/g,"")}?text=${encodeURIComponent(waMsg)}`;
       };
 
-      const addRequest = (data) => {
+      const addRequest = async (data) => {
         const amt = Number(data.amount) || 0;
         const cust = getCurrentCustomer();
-        const req = {
-          id: refId(), date: nowStr(), customer: data.customer || (cust ? cust.name : "Walk-in Customer"),
-          customerId: cust ? cust.id : "",
-          customerEmail: cust ? cust.email : "",
-          phone: data.phone, category: data.category, service: data.service,
-          amount: amt, status: data.status || "Pending",
-          paymentStatus: data.paymentStatus || (amt > 0 ? "Unpaid" : "N/A"),
-          paymentMethod: amt > 0 ? (state.settings.opayBank || "OPay") : "",
-          paymentRef: "", paymentDate: "",
-          details: data.details || "", notes: data.notes || ""
-        };
-        state.requests.unshift(req);
+        toast("Submitting request…");
+        const res = await api("create_request", {
+          request: {
+            customer: data.customer || (cust ? cust.name : "Walk-in Customer"),
+            phone: data.phone,
+            category: data.category,
+            service: data.service,
+            amount: amt,
+            details: data.details || ""
+          }
+        });
+        if (!res.ok || !res.request) {
+          toast(res.error || "Could not submit request. Check your internet connection.", "error");
+          return;
+        }
+        const req = res.request;
+        upsertReq(req);
         lastReceiptId = req.id;
         save(); updateBadge(); updateAuthUI();
         renderReceiptModal(req);
@@ -3064,22 +3103,31 @@
       // Track Request view
       const renderTrackSamples = () => {
         const samples = state.requests.slice(0, 3);
-        document.getElementById("track-samples").innerHTML = samples.map(r =>
-          `<button type="button" data-track-pick="${esc(r.id)}" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-mono text-xs hover:border-[var(--primary)]">${esc(r.id)}</button>`
-        ).join("");
+        const box = document.getElementById("track-samples");
+        if (!box) return;
+        box.innerHTML = samples.length
+          ? samples.map(r =>
+              `<button type="button" data-track-pick="${esc(r.id)}" class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)] font-mono text-xs hover:border-[var(--primary)]">${esc(r.id)}</button>`
+            ).join("")
+          : `<span class="text-xs text-[var(--muted-foreground)]">Enter your exact Ref ID or 11-digit phone number</span>`;
       };
-      const runTrackSearch = (raw) => {
-        const q = String(raw || "").trim().toLowerCase().replace(/\s+/g,"");
+      const runTrackSearch = async (raw) => {
+        const q = String(raw || "").trim();
         const box = document.getElementById("track-results");
         if (!q) {
           box.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">Enter your Reference ID or phone number above to check live status &amp; payment.</div>`;
           return;
         }
-        const matches = state.requests.filter(r =>
-          r.id.toLowerCase().includes(q) || String(r.phone).replace(/\s+/g,"").includes(q)
-        );
+        box.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--muted-foreground)]">Searching live orders…</div>`;
+        const res = await api("track_requests", { query: q });
+        if (!res.ok) {
+          box.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center text-xs text-[var(--error)]">${esc(res.error || "Could not reach server. Try again.")}</div>`;
+          return;
+        }
+        const matches = Array.isArray(res.requests) ? res.requests : [];
+        trackedCache = matches;
         if (!matches.length) {
-          box.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-1"><div class="font-bold text-sm">No matching request found</div><p class="text-xs text-[var(--muted-foreground)]">Double-check your Reference ID or phone number, or contact our desk on WhatsApp.</p></div>`;
+          box.innerHTML = `<div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 text-center space-y-1"><div class="font-bold text-sm">No matching request found</div><p class="text-xs text-[var(--muted-foreground)]">Enter your exact Reference ID (e.g. RDG-2026-1234) or 11-digit phone number.</p></div>`;
           return;
         }
         const steps = ["Pending","In Progress","Completed"];
@@ -3326,7 +3374,7 @@
         }
         const payOpen = e.target.closest("[data-pay-open]");
         if (payOpen) {
-          const req = state.requests.find(r => r.id === payOpen.dataset.payOpen);
+          const req = findReqById(payOpen.dataset.payOpen);
           if (req) { lastReceiptId = req.id; renderReceiptModal(req); document.getElementById("dlg-receipt").showModal(); }
           return;
         }
@@ -3334,25 +3382,35 @@
         if (vpay) {
           const req = state.requests.find(r => r.id === vpay.dataset.verifyPay);
           if (!req) return;
-          req.paymentStatus = "Verified";
-          req.status = "Completed";
-          if (!req.notes && req.category === "Bills" && /prepaid|postpaid/i.test(req.service)) {
-            req.notes = `OPay payment verified. DEMO Token: ${genDemoToken()}`;
-          } else if (!req.notes && req.category === "SIM Services" && /Pins/i.test(req.service)) {
-            req.notes = `OPay payment verified. Demo PIN: ${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}-${Math.floor(1000+Math.random()*9000)}`;
-          } else if (!req.notes) {
-            req.notes = `OPay transfer verified (${req.paymentRef || "Confirmed"}).`;
+          let nextNotes = req.notes || "";
+          if (!nextNotes && req.category === "Bills" && /prepaid|postpaid/i.test(req.service)) {
+            nextNotes = `OPay payment verified. Order processing completed.`;
+          } else if (!nextNotes) {
+            nextNotes = `OPay transfer verified (${req.paymentRef || "Confirmed"}).`;
           }
-          save(); renderAdmin(); document.getElementById("dlg-req").close(); toast(`Payment verified for ${req.id}`);
+          const patch = { paymentStatus: "Verified", status: "Completed", notes: nextNotes };
+          vpay.disabled = true;
+          api("admin_update_request", { id: req.id, patch }).then(res => {
+            vpay.disabled = false;
+            if (handleAdminErr(res)) return;
+            Object.assign(req, patch);
+            save(); renderAdmin(); document.getElementById("dlg-req").close(); toast(`Payment verified for ${req.id}`);
+          });
           return;
         }
         const rpay = e.target.closest("[data-reject-pay]");
         if (rpay) {
           const req = state.requests.find(r => r.id === rpay.dataset.rejectPay);
           if (!req) return;
-          req.paymentStatus = "Rejected";
-          if (!req.notes) req.notes = "Transfer not received yet. Please re-check receipt and resubmit.";
-          save(); renderAdmin(); document.getElementById("dlg-req").close(); toast(`Marked payment rejected for ${req.id}`, "error");
+          const nextNotes = req.notes || "Transfer not received yet. Please re-check receipt and resubmit.";
+          const patch = { paymentStatus: "Rejected", notes: nextNotes };
+          rpay.disabled = true;
+          api("admin_update_request", { id: req.id, patch }).then(res => {
+            rpay.disabled = false;
+            if (handleAdminErr(res)) return;
+            Object.assign(req, patch);
+            save(); renderAdmin(); document.getElementById("dlg-req").close(); toast(`Marked payment rejected for ${req.id}`, "error");
+          });
           return;
         }
         const oreq = e.target.closest("[data-open-req]");
@@ -3404,7 +3462,11 @@
         const tsrv = e.target.closest("[data-tog-srv]");
         if (tsrv) {
           const s = state.services.find(x => x.id === tsrv.dataset.togSrv);
-          if (s) { s.active = !s.active; save(); renderAdmSrvs(); renderHome(); toast(`${s.title} ${s.active ? "enabled" : "paused"}`); }
+          if (s) {
+            s.active = !s.active; save(); renderAdmSrvs(); renderHome();
+            saveConfigKey("services", state.services);
+            toast(`${s.title} ${s.active ? "enabled" : "paused"}`);
+          }
           return;
         }
         const mvsrv = e.target.closest("[data-mv-srv]");
@@ -3415,6 +3477,7 @@
           if (i >= 0 && j >= 0 && j < state.services.length) {
             [state.services[i], state.services[j]] = [state.services[j], state.services[i]];
             save(); renderAdmSrvs(); renderHome();
+            saveConfigKey("services", state.services);
           }
           return;
         }
@@ -3438,9 +3501,11 @@
         if (dsrv) {
           const s = state.services.find(x => x.id === dsrv.dataset.dlSrv);
           if (!s) return;
-          askConfirm("Delete Service", `Remove "${s.title}" from your service catalog?`, () => {
+          askConfirm("Delete Service", `Remove "${s.title}" from your service catalog?`, async () => {
             state.services = state.services.filter(x => x.id !== s.id);
-            save(); renderAdmSrvs(); renderHome(); toast("Service removed");
+            save(); renderAdmSrvs(); renderHome();
+            await saveConfigKey("services", state.services);
+            toast("Service removed");
           });
         }
       });
@@ -3522,6 +3587,10 @@
         document.getElementById("acc-new-bank-name").value = "";
         document.getElementById("acc-new-bank-url").value = "";
         save(); renderBanks(); renderBankLinkInputs();
+        if (admUnlocked) {
+          saveConfigKey("extraBanks", state.extraBanks);
+          saveConfigKey("bankLinks", state.bankLinks);
+        }
         toast(exists ? `Updated link for ${name}` : `Added ${name}`);
       });
       document.addEventListener("keydown", (e) => {
@@ -3537,28 +3606,38 @@
         document.getElementById(id).addEventListener("input", renderAdmReqs);
         document.getElementById(id).addEventListener("change", renderAdmReqs);
       });
-      document.getElementById("adm-req-body").addEventListener("change", (e) => {
+      document.getElementById("adm-req-body").addEventListener("change", async (e) => {
         const sel = e.target.closest("[data-rs]");
         if (!sel) return;
         const r = state.requests.find(x => x.id === sel.dataset.rs);
-        if (r) { r.status = sel.value; save(); renderAdmin(); updateAuthUI(); toast(`${r.id} → ${r.status}`); }
+        if (!r) return;
+        const nextSt = sel.value;
+        const res = await api("admin_update_request", { id: r.id, patch: { status: nextSt } });
+        if (handleAdminErr(res)) return;
+        r.status = nextSt; save(); renderAdmin(); updateAuthUI(); toast(`${r.id} → ${r.status}`);
       });
-      document.addEventListener("submit", (e) => {
+      document.addEventListener("submit", async (e) => {
         if (e.target.id !== "form-opay-confirm") return;
         e.preventDefault();
         if (!validateForm(e.target)) return;
-        const req = state.requests.find(x => x.id === lastReceiptId);
+        const req = findReqById(lastReceiptId);
         if (!req) return;
         const sender = document.getElementById("opay-sender").value.trim();
         const sess = document.getElementById("opay-session").value.trim();
-        req.paymentStatus = "Awaiting Verification";
-        req.paymentMethod = state.settings.opayBank || "OPay";
-        req.paymentRef = sess ? `${sender} · Ref: ${sess}` : sender;
-        req.paymentDate = nowStr();
+        const paymentRef = sess ? `${sender} · Ref: ${sess}` : sender;
+        const btn = e.target.querySelector("button[type='submit']");
+        if (btn) { btn.disabled = true; btn.textContent = "Submitting…"; }
+        const res = await api("submit_payment", { id: req.id, phone: req.phone, paymentRef });
+        if (btn) { btn.disabled = false; btn.textContent = "I Have Sent"; }
+        if (!res.ok) {
+          toast(res.error || "Could not submit payment confirmation.", "error");
+          return;
+        }
+        upsertReq(res.request);
         save(); updateBadge();
-        renderReceiptModal(req);
+        renderReceiptModal(res.request);
         if (!document.getElementById("view-track").hidden) runTrackSearch(document.getElementById("track-query").value);
-        toast("Payment sent! Awaiting desk verification.");
+        toast("Payment sent! Desk notified via email.");
       });
 
       // Forms
@@ -3661,134 +3740,163 @@
         }
       });
 
-      // Admin Email + Password Setup, Login & Lock
+      // Admin Email + 6-digit OTP Login & Lock (server-verified via Google Apps Script)
       const showAdmErr = (id, msg) => {
         const el = document.getElementById(id);
         if (!el) return;
         el.textContent = msg;
         el.hidden = !msg;
       };
-      document.getElementById("form-adm-setup").addEventListener("submit", (e) => {
-        e.preventDefault();
-        showAdmErr("adm-setup-err", "");
-        const email = document.getElementById("adm-setup-email").value.trim().toLowerCase();
-        const pw = document.getElementById("adm-setup-pw").value;
-        const pw2 = document.getElementById("adm-setup-pw2").value;
-        if (email !== ADMIN_EMAIL) {
-          showAdmErr("adm-setup-err", "Unauthorized email. Only the registered admin email is allowed.");
-          document.getElementById("adm-setup-email").focus();
-          return;
-        }
-        if (pw.length < 8) {
-          showAdmErr("adm-setup-err", "Password must be at least 8 characters long.");
-          document.getElementById("adm-setup-pw").focus();
-          return;
-        }
-        if (pw !== pw2) {
-          showAdmErr("adm-setup-err", "Passwords do not match. Please re-enter them.");
-          document.getElementById("adm-setup-pw2").focus();
-          return;
-        }
-        const salt = makeSalt();
-        state.adminAuth = { email: ADMIN_EMAIL, salt, passwordHash: hashAdminPassword(salt, pw), updatedAt: nowStr() };
-        save();
-        admFailCount = 0;
-        admLockUntil = 0;
-        admUnlocked = true;
-        e.target.reset();
-        renderAdmin();
-        toast("Admin password created & dashboard unlocked");
-      });
-      document.getElementById("form-adm-login").addEventListener("submit", (e) => {
-        e.preventDefault();
-        showAdmErr("adm-login-err", "");
-        if (Date.now() < admLockUntil) {
-          const secs = Math.ceil((admLockUntil - Date.now()) / 1000);
-          showAdmErr("adm-login-err", `Too many failed attempts. Please wait ${secs}s and try again.`);
-          return;
-        }
-        const email = document.getElementById("adm-login-email").value.trim().toLowerCase();
-        const pw = document.getElementById("adm-login-pw").value;
-        if (email !== ADMIN_EMAIL) {
-          showAdmErr("adm-login-err", "Unauthorized email address.");
-          document.getElementById("adm-login-email").focus();
-          return;
-        }
-        const auth = state.adminAuth;
-        if (!auth || !auth.salt || !auth.passwordHash) {
-          syncAdminAuthView();
-          return;
-        }
-        const actual = hashAdminPassword(auth.salt, pw);
-        if (safeEq(actual, auth.passwordHash)) {
-          admFailCount = 0;
-          admLockUntil = 0;
-          admUnlocked = true;
-          e.target.reset();
-          renderAdmin();
-          toast("Signed in to Admin Console");
-        } else {
-          admFailCount += 1;
-          if (admFailCount >= 5) {
-            admFailCount = 0;
-            admLockUntil = Date.now() + 30000;
-            showAdmErr("adm-login-err", "Too many failed attempts. Try again in 30 seconds.");
+      let otpEmailPending = "";
+      let otpResendTimer = null;
+      const startOtpCooldown = (secs = 60) => {
+        const btn = document.getElementById("adm-otp-resend");
+        if (!btn) return;
+        if (otpResendTimer) clearInterval(otpResendTimer);
+        let left = secs;
+        btn.disabled = true;
+        btn.textContent = `Resend OTP (${left}s)`;
+        otpResendTimer = setInterval(() => {
+          left -= 1;
+          if (left <= 0) {
+            clearInterval(otpResendTimer);
+            otpResendTimer = null;
+            btn.disabled = false;
+            btn.textContent = "Resend OTP";
           } else {
-            showAdmErr("adm-login-err", `Incorrect password. (${5 - admFailCount} attempt(s) remaining)`);
+            btn.textContent = `Resend OTP (${left}s)`;
           }
-          document.getElementById("adm-login-pw").select();
+        }, 1000);
+      };
+      const sendAdminOtp = async (email, triggerBtn) => {
+        showAdmErr("adm-otp-err", "");
+        showAdmErr("adm-otp-err2", "");
+        if (email !== ADMIN_EMAIL) {
+          showAdmErr("adm-otp-err", "Access denied. Only the authorized admin email is allowed.");
+          document.getElementById("adm-otp-email").focus();
+          return false;
         }
-      });
-      document.getElementById("form-adm-pw-change").addEventListener("submit", (e) => {
+        const origText = triggerBtn ? triggerBtn.textContent : "";
+        if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = "Sending OTP…"; }
+        const res = await api("request_otp", { email });
+        if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = origText; }
+        if (!res.ok) {
+          const targetErr = document.getElementById("adm-otp-step2").hidden ? "adm-otp-err" : "adm-otp-err2";
+          showAdmErr(targetErr, res.error || "Could not send OTP. Please try again.");
+          return false;
+        }
+        otpEmailPending = email;
+        document.getElementById("adm-otp-sent-to").textContent = email;
+        document.getElementById("adm-otp-step1").hidden = true;
+        document.getElementById("adm-otp-step2").hidden = false;
+        document.getElementById("adm-otp-code").value = "";
+        document.getElementById("adm-otp-code").focus();
+        startOtpCooldown(60);
+        toast("6-digit OTP sent to your email");
+        return true;
+      };
+      document.getElementById("form-adm-otp-req").addEventListener("submit", async (e) => {
         e.preventDefault();
-        showAdmErr("adm-chg-err", "");
-        const cur = document.getElementById("adm-chg-cur").value;
-        const next = document.getElementById("adm-chg-new").value;
-        const next2 = document.getElementById("adm-chg-new2").value;
-        const auth = state.adminAuth;
-        if (!auth || !safeEq(hashAdminPassword(auth.salt, cur), auth.passwordHash)) {
-          showAdmErr("adm-chg-err", "Current password is incorrect.");
-          document.getElementById("adm-chg-cur").focus();
-          return;
-        }
-        if (next.length < 8) {
-          showAdmErr("adm-chg-err", "New password must be at least 8 characters long.");
-          document.getElementById("adm-chg-new").focus();
-          return;
-        }
-        if (next !== next2) {
-          showAdmErr("adm-chg-err", "New passwords do not match.");
-          document.getElementById("adm-chg-new2").focus();
-          return;
-        }
-        const salt = makeSalt();
-        state.adminAuth = { email: ADMIN_EMAIL, salt, passwordHash: hashAdminPassword(salt, next), updatedAt: nowStr() };
-        save();
-        e.target.reset();
-        toast("Admin password updated");
+        const email = document.getElementById("adm-otp-email").value.trim().toLowerCase();
+        await sendAdminOtp(email, e.target.querySelector("button[type='submit']"));
       });
-      document.getElementById("adm-lock-btn").addEventListener("click", () => {
-        admUnlocked = false;
-        showAdmErr("adm-login-err", "");
-        showAdmErr("adm-setup-err", "");
+      document.getElementById("adm-otp-resend").addEventListener("click", async () => {
+        if (!otpEmailPending) return;
+        await sendAdminOtp(otpEmailPending, null);
+      });
+      document.getElementById("adm-otp-back").addEventListener("click", () => {
+        if (otpResendTimer) { clearInterval(otpResendTimer); otpResendTimer = null; }
+        document.getElementById("adm-otp-step2").hidden = true;
+        document.getElementById("adm-otp-step1").hidden = false;
+        showAdmErr("adm-otp-err", "");
+        showAdmErr("adm-otp-err2", "");
+      });
+      document.getElementById("form-adm-otp-verify").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        showAdmErr("adm-otp-err2", "");
+        const otp = document.getElementById("adm-otp-code").value.replace(/\D/g, "");
+        if (otp.length !== 6) {
+          showAdmErr("adm-otp-err2", "Enter the 6-digit code from your email.");
+          document.getElementById("adm-otp-code").focus();
+          return;
+        }
+        const btn = e.target.querySelector("button[type='submit']");
+        if (btn) { btn.disabled = true; btn.textContent = "Verifying…"; }
+        const res = await api("verify_otp", { email: otpEmailPending || ADMIN_EMAIL, otp });
+        if (btn) { btn.disabled = false; btn.textContent = "Verify & Unlock Dashboard"; }
+        if (!res.ok) {
+          showAdmErr("adm-otp-err2", res.error || "Invalid OTP code.");
+          document.getElementById("adm-otp-code").select();
+          return;
+        }
+        adminToken = res.token;
+        try { localStorage.setItem(ADM_TOKEN_KEY, adminToken); } catch {}
+        admUnlocked = true;
+        if (otpResendTimer) { clearInterval(otpResendTimer); otpResendTimer = null; }
+        document.getElementById("adm-otp-code").value = "";
         renderAdmin();
-        toast("Admin console locked");
+        toast("Verified! Loading live data…");
+        await loadAdminData();
+      });
+      const lockAdminOut = async () => {
+        if (adminToken) api("logout", { token: adminToken });
+        adminToken = "";
+        admUnlocked = false;
+        try { localStorage.removeItem(ADM_TOKEN_KEY); } catch {}
+        if (otpResendTimer) { clearInterval(otpResendTimer); otpResendTimer = null; }
+        document.getElementById("adm-otp-step2").hidden = true;
+        document.getElementById("adm-otp-step1").hidden = false;
+        showAdmErr("adm-otp-err", "");
+        showAdmErr("adm-otp-err2", "");
+        renderAdmin();
+        toast("Signed out & admin console locked");
+      };
+      document.getElementById("adm-lock-btn").addEventListener("click", lockAdminOut);
+      document.getElementById("adm-sec-logout").addEventListener("click", lockAdminOut);
+      document.getElementById("adm-refresh").addEventListener("click", async () => {
+        const btn = document.getElementById("adm-refresh");
+        btn.disabled = true; btn.textContent = "Refreshing…";
+        await loadAdminData();
+        btn.disabled = false; btn.textContent = "Refresh";
+        toast("Live data refreshed");
+      });
+      document.getElementById("adm-sync-cloud").addEventListener("click", async () => {
+        const btn = document.getElementById("adm-sync-cloud");
+        btn.disabled = true; btn.textContent = "Syncing…";
+        const keys = ["settings","pricing","services","onlineForms","bankLinks","extraBanks"];
+        let okAll = true;
+        for (const k of keys) {
+          const r = await saveConfigKey(k, state[k]);
+          if (!r) okAll = false;
+        }
+        btn.disabled = false; btn.textContent = "Sync Storefront to Sheet";
+        if (okAll) toast("All storefront settings synced to Google Sheet");
       });
 
       // Admin CRUD & Exports
-      document.getElementById("dlg-req-save").addEventListener("click", () => {
+      document.getElementById("dlg-req-save").addEventListener("click", async () => {
         const r = state.requests.find(x => x.id === editReqId);
         if (!r) return;
-        r.status = document.getElementById("m-st").value;
+        const patch = {
+          status: document.getElementById("m-st").value,
+          notes: document.getElementById("m-notes").value.trim()
+        };
         const pSel = document.getElementById("m-pst");
-        if (pSel) r.paymentStatus = pSel.value;
-        r.notes = document.getElementById("m-notes").value.trim();
+        if (pSel) patch.paymentStatus = pSel.value;
+        const btn = document.getElementById("dlg-req-save");
+        btn.disabled = true; btn.textContent = "Saving…";
+        const res = await api("admin_update_request", { id: r.id, patch });
+        btn.disabled = false; btn.textContent = "Save Changes";
+        if (handleAdminErr(res)) return;
+        Object.assign(r, patch);
         save(); renderAdmin(); document.getElementById("dlg-req").close(); toast(`Saved ${r.id}`);
       });
       document.getElementById("dlg-req-del").addEventListener("click", () => {
         const id = editReqId;
         document.getElementById("dlg-req").close();
-        askConfirm("Delete Request", `Permanently delete request ${id}?`, () => {
+        askConfirm("Delete Request", `Permanently delete request ${id} from Google Sheet?`, async () => {
+          const res = await api("admin_delete_request", { id });
+          if (handleAdminErr(res)) return;
           state.requests = state.requests.filter(x => x.id !== id);
           save(); renderAdmin(); toast("Request deleted");
         });
@@ -3801,7 +3909,7 @@
         document.getElementById("srv-active").checked = true;
         document.getElementById("dlg-srv").showModal();
       });
-      document.getElementById("form-srv").addEventListener("submit", (e) => {
+      document.getElementById("form-srv").addEventListener("submit", async (e) => {
         e.preventDefault(); if (!validateForm(e.target)) return;
         const id = document.getElementById("srv-id").value;
         const cat = document.getElementById("srv-cat").value;
@@ -3814,9 +3922,11 @@
         };
         if (id) { const i = state.services.findIndex(x => x.id === id); if (i >= 0) state.services[i] = obj; }
         else state.services.push(obj);
-        save(); renderAdmSrvs(); renderHome(); document.getElementById("dlg-srv").close(); toast(`Saved ${obj.title}`);
+        save(); renderAdmSrvs(); renderHome(); document.getElementById("dlg-srv").close();
+        await saveConfigKey("services", state.services);
+        toast(`Saved ${obj.title}`);
       });
-      document.getElementById("form-pricing").addEventListener("submit", (e) => {
+      document.getElementById("form-pricing").addEventListener("submit", async (e) => {
         e.preventDefault();
         state.pricing = {
           airtimeDiscPct: Math.max(0, Math.min(20, Number(document.getElementById("pr-airtime-disc").value) || 0)),
@@ -3831,9 +3941,11 @@
             "laminating": Math.max(10, Number(document.getElementById("pr-lam").value) || 200)
           }
         };
-        save(); syncSettings(); renderCafeOptions(); calcCafe(); calcRc(); updateVtuSum(); toast("Pricing updated across site");
+        save(); syncSettings(); renderCafeOptions(); calcCafe(); calcRc(); updateVtuSum();
+        const ok = await saveConfigKey("pricing", state.pricing);
+        if (ok) toast("Pricing saved to cloud across all devices");
       });
-      document.getElementById("form-settings").addEventListener("submit", (e) => {
+      document.getElementById("form-settings").addEventListener("submit", async (e) => {
         e.preventDefault();
         const s = state.settings;
         s.businessName = document.getElementById("s-bname").value.trim() || DEFAULTS.settings.businessName;
@@ -3852,7 +3964,9 @@
         s.opayAccountNumber = document.getElementById("s-opay-num").value.trim();
         s.opayAccountName = document.getElementById("s-opay-name").value.trim();
         s.opayInstructions = document.getElementById("s-opay-inst").value.trim();
-        save(); syncSettings(); toast("Settings & OPay details saved");
+        save(); syncSettings();
+        const ok = await saveConfigKey("settings", state.settings);
+        if (ok) toast("Settings & OPay details saved to cloud");
       });
       document.getElementById("adm-csv").addEventListener("click", () => {
         const hdr = ["Ref","Date","Customer","Phone","Category","Service","Amount","PaymentStatus","PaymentRef","Status","Details","Notes"];
@@ -3873,12 +3987,21 @@
       document.getElementById("adm-restore").addEventListener("change", (e) => {
         const file = e.target.files[0]; if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
+        reader.onload = async () => {
           try {
             const parsed = JSON.parse(String(reader.result));
-            state = mergeState(parsed);
-            save(); syncSettings(); renderHome(); renderStatic(); renderCafeForms(); renderBankLinkInputs(); renderVtu(); calcCafe(); calcRc(); renderAdmin(); updateAuthUI();
-            toast("Backup restored successfully");
+            const merged = mergeState(parsed);
+            state.settings = merged.settings;
+            state.pricing = merged.pricing;
+            state.services = merged.services;
+            state.onlineForms = merged.onlineForms;
+            state.bankLinks = merged.bankLinks;
+            state.extraBanks = merged.extraBanks;
+            save(); syncSettings(); renderHome(); renderStatic(); renderCafeForms(); renderBankLinkInputs(); renderVtu(); calcCafe(); calcRc(); renderAdmin();
+            for (const k of ["settings","pricing","services","onlineForms","bankLinks","extraBanks"]) {
+              await saveConfigKey(k, state[k]);
+            }
+            toast("Storefront backup restored & synced to cloud");
           } catch {
             toast("Invalid JSON backup file", "error");
           }
@@ -3887,11 +4010,19 @@
         e.target.value = "";
       });
       document.getElementById("adm-reset").addEventListener("click", () => {
-        askConfirm("Reset Demo Data", "This will restore default requests, services, pricing, online forms, bank links, and settings. Your admin login will be kept.", () => {
-          const keepAuth = state.adminAuth;
-          state = mergeState(null);
-          state.adminAuth = keepAuth;
-          save(); syncSettings(); renderHome(); renderStatic(); renderCafeForms(); renderBankLinkInputs(); renderVtu(); calcCafe(); calcRc(); renderAdmin(); updateAuthUI(); toast("Demo data reset");
+        askConfirm("Reset Storefront Defaults", "This restores default services, pricing, online forms, bank links, and settings. Your real orders in Google Sheet will NOT be deleted.", async () => {
+          const d = mergeState(null);
+          state.settings = d.settings;
+          state.pricing = d.pricing;
+          state.services = d.services;
+          state.onlineForms = d.onlineForms;
+          state.bankLinks = d.bankLinks;
+          state.extraBanks = d.extraBanks;
+          save(); syncSettings(); renderHome(); renderStatic(); renderCafeForms(); renderBankLinkInputs(); renderVtu(); calcCafe(); calcRc(); renderAdmin();
+          for (const k of ["settings","pricing","services","onlineForms","bankLinks","extraBanks"]) {
+            await saveConfigKey(k, state[k]);
+          }
+          toast("Storefront defaults restored & synced");
         });
       });
 
@@ -3924,10 +4055,12 @@
         };
         if (id) { const i = state.onlineForms.findIndex(x => x.id === id); if (i >= 0) state.onlineForms[i] = obj; }
         else state.onlineForms.unshift(obj);
-        save(); renderCafeForms(); renderAdmForms(); document.getElementById("dlg-form").close(); toast("Online form saved");
+        save(); renderCafeForms(); renderAdmForms(); document.getElementById("dlg-form").close();
+        saveConfigKey("onlineForms", state.onlineForms);
+        toast("Online form saved");
       });
 
-      // Save Bank Official Links (both Account Opening page and Admin panel)
+      // Save Bank Official Links (syncs to cloud when signed in as Admin)
       const saveBankLinksFrom = (containerId) => {
         const container = document.getElementById(containerId);
         if (!container) return;
@@ -3943,7 +4076,13 @@
           }
         });
         if (bad) { toast("Links must start with https:// or http://", "error"); return; }
-        save(); renderBanks(); renderBankLinkInputs(); toast("Official bank links saved");
+        save(); renderBanks(); renderBankLinkInputs();
+        if (admUnlocked) {
+          saveConfigKey("bankLinks", state.bankLinks);
+          toast("Official bank links saved to cloud");
+        } else {
+          toast("Links saved locally. Sign in as Admin to publish for all visitors.");
+        }
       };
       document.getElementById("form-bank-links").addEventListener("submit", (e) => {
         e.preventDefault(); saveBankLinksFrom("acc-bank-link-fields");
@@ -3981,10 +4120,11 @@
         if (dc) {
           const c = state.customers.find(x => x.id === dc.dataset.dlCust);
           if (!c) return;
-          askConfirm("Delete Customer", `Remove account "${c.name}" (${c.email})? Their existing requests stay saved.`, () => {
+          askConfirm("Delete Customer", `Remove account "${c.name}" (${c.email})? Their existing requests stay saved.`, async () => {
+            const res = await api("admin_delete_customer", { id: c.id });
+            if (handleAdminErr(res)) return;
             state.customers = state.customers.filter(x => x.id !== c.id);
-            if (state.currentCustomerId === c.id) state.currentCustomerId = null;
-            save(); renderAdmCustomers(); updateAuthUI(); toast("Customer account removed");
+            save(); renderAdmCustomers(); toast("Customer account removed");
           });
         }
       });
@@ -4040,15 +4180,18 @@
           const order = ["Open","Closing Soon","Closed"];
           f.status = order[(order.indexOf(f.status) + 1) % order.length];
           save(); renderCafeForms(); renderAdmForms(); toast(`${f.title} → ${f.status}`);
+          saveConfigKey("onlineForms", state.onlineForms);
           return;
         }
         const df = e.target.closest("[data-dl-form]");
         if (df) {
           const f = state.onlineForms.find(x => x.id === df.dataset.dlForm);
           if (!f) return;
-          askConfirm("Delete Online Form", `Remove "${f.title}" from Internet Café announcements?`, () => {
+          askConfirm("Delete Online Form", `Remove "${f.title}" from Internet Café announcements?`, async () => {
             state.onlineForms = state.onlineForms.filter(x => x.id !== f.id);
-            save(); renderCafeForms(); renderAdmForms(); toast("Form removed");
+            save(); renderCafeForms(); renderAdmForms();
+            await saveConfigKey("onlineForms", state.onlineForms);
+            toast("Form removed");
           });
           return;
         }
@@ -4062,19 +4205,25 @@
 
       document.getElementById("form-signup").addEventListener("submit", async (e) => {
         e.preventDefault(); if (!validateForm(e.target)) return;
+        const btn = e.target.querySelector("button[type='submit']");
         const name = document.getElementById("su-name").value.trim();
         const email = document.getElementById("su-email").value.trim().toLowerCase();
         const pw = document.getElementById("su-pw").value;
-        if (state.customers.some(c => c.email === email)) {
-          toast("An account with this email already exists. Please log in.", "error");
-          setAuthTab("login");
-          document.getElementById("li-email").value = email;
+        if (btn) { btn.disabled = true; btn.textContent = "Creating account…"; }
+        const res = await api("customer_signup", { name, email, password: pw });
+        if (btn) { btn.disabled = false; btn.textContent = "Create Account"; }
+        if (!res.ok) {
+          toast(res.error || "Could not create account.", "error");
+          if (/already exists/i.test(res.error || "")) {
+            setAuthTab("login");
+            document.getElementById("li-email").value = email;
+          }
           return;
         }
-        const hash = await hashPassword(pw);
-        const cust = { id: "c" + Date.now(), name, email, phone: "", passwordHash: hash, createdAt: nowStr() };
-        state.customers.unshift(cust);
-        state.currentCustomerId = cust.id;
+        customerToken = res.token;
+        try { localStorage.setItem(CUST_TOKEN_KEY, customerToken); } catch {}
+        currentCustomer = res.customer;
+        state.currentCustomerId = res.customer.id;
         save(); updateAuthUI();
         document.getElementById("dlg-auth").close();
         e.target.reset();
@@ -4084,93 +4233,62 @@
 
       document.getElementById("form-login").addEventListener("submit", async (e) => {
         e.preventDefault(); if (!validateForm(e.target)) return;
+        const btn = e.target.querySelector("button[type='submit']");
         const email = document.getElementById("li-email").value.trim().toLowerCase();
         const pw = document.getElementById("li-pw").value;
-        const cust = state.customers.find(c => c.email === email);
-        if (!cust) { toast("No account found for that email.", "error"); return; }
-        const hash = await hashPassword(pw);
-        if (cust.passwordHash !== hash) { toast("Incorrect password. Use Reset Password if needed.", "error"); return; }
-        state.currentCustomerId = cust.id;
+        if (btn) { btn.disabled = true; btn.textContent = "Signing in…"; }
+        const res = await api("customer_login", { email, password: pw });
+        if (btn) { btn.disabled = false; btn.textContent = "Sign In"; }
+        if (!res.ok) { toast(res.error || "Incorrect email or password.", "error"); return; }
+        customerToken = res.token;
+        try { localStorage.setItem(CUST_TOKEN_KEY, customerToken); } catch {}
+        currentCustomer = res.customer;
+        state.currentCustomerId = res.customer.id;
+        await refreshCustomerSession();
         save(); updateAuthUI();
         document.getElementById("dlg-auth").close();
         e.target.reset();
-        toast(`Signed in as ${cust.name.split(" ")[0]}`);
+        toast(`Signed in as ${currentCustomer.name.split(" ")[0]}`);
         routeTo("customer");
       });
 
-      // Email-only password reset (No OTP required)
-      let resetTargetEmail = "";
-      document.getElementById("rs-email").addEventListener("input", () => {
-        resetTargetEmail = "";
-        document.getElementById("auth-reset-step2").hidden = true;
-        document.getElementById("auth-reset-msg").hidden = true;
-      });
+      // Cloud accounts require desk verification for password reset
       document.getElementById("btn-reset-find").addEventListener("click", () => {
-        const emailEl = document.getElementById("rs-email");
-        const email = emailEl.value.trim().toLowerCase();
         const msg = document.getElementById("auth-reset-msg");
-        if (!email || !emailEl.checkValidity()) {
-          msg.textContent = "Enter a valid email address.";
-          msg.className = "text-xs text-[var(--error)]";
-          msg.hidden = false;
-          emailEl.focus(); return;
-        }
-        const cust = state.customers.find(c => c.email === email);
-        if (!cust) {
-          msg.textContent = "No customer account found with that email address.";
-          msg.className = "text-xs text-[var(--error)]";
-          msg.hidden = false;
-          return;
-        }
-        resetTargetEmail = email;
-        msg.textContent = `Account found for ${cust.name}. Set your new password below (no OTP required).`;
-        msg.className = "text-xs text-[var(--success)] font-semibold";
+        msg.textContent = "For security on cloud accounts, please contact our desk on WhatsApp to reset your password.";
+        msg.className = "text-xs text-[var(--muted-foreground)] font-medium";
         msg.hidden = false;
-        document.getElementById("auth-reset-step2").hidden = false;
-        document.getElementById("rs-new-pw").focus();
+        document.getElementById("auth-reset-step2").hidden = true;
       });
-
-      document.getElementById("form-reset").addEventListener("submit", async (e) => {
+      document.getElementById("form-reset").addEventListener("submit", (e) => {
         e.preventDefault();
-        if (!resetTargetEmail) {
-          document.getElementById("btn-reset-find").click();
-          return;
-        }
-        const newPw = document.getElementById("rs-new-pw").value;
-        if (newPw.length < 6) {
-          toast("New password must be at least 6 characters.", "error");
-          document.getElementById("rs-new-pw").focus();
-          return;
-        }
-        const cust = state.customers.find(c => c.email === resetTargetEmail);
-        if (!cust) return;
-        cust.passwordHash = await hashPassword(newPw);
-        save();
-        const savedEmail = resetTargetEmail;
-        resetTargetEmail = "";
-        e.target.reset();
-        setAuthTab("login");
-        document.getElementById("li-email").value = savedEmail;
-        toast("Password updated! You can now log in.");
+        document.getElementById("btn-reset-find").click();
       });
 
-      document.getElementById("cust-logout").addEventListener("click", () => {
+      document.getElementById("cust-logout").addEventListener("click", async () => {
+        if (customerToken) api("customer_logout", { customerToken });
+        customerToken = "";
+        currentCustomer = null;
         state.currentCustomerId = null;
+        try { localStorage.removeItem(CUST_TOKEN_KEY); } catch {}
         save(); updateAuthUI();
         toast("Signed out");
         routeTo("home");
       });
 
-      document.getElementById("form-cust-profile").addEventListener("submit", (e) => {
+      document.getElementById("form-cust-profile").addEventListener("submit", async (e) => {
         e.preventDefault(); if (!validateForm(e.target)) return;
         const cust = getCurrentCustomer();
         if (!cust) return;
-        cust.name = document.getElementById("cp-name").value.trim();
-        cust.phone = document.getElementById("cp-phone").value.trim();
-        save(); updateAuthUI(); toast("Profile saved");
+        const name = document.getElementById("cp-name").value.trim();
+        const phone = document.getElementById("cp-phone").value.trim();
+        const res = await api("customer_update_profile", { name, phone });
+        if (!res.ok) { toast(res.error || "Could not update profile.", "error"); return; }
+        currentCustomer = res.customer;
+        save(); updateAuthUI(); toast("Profile saved to cloud");
       });
 
-      // Boot
+      // Boot & Cloud Sync
       document.getElementById("foot-year").textContent = String(new Date().getFullYear());
       syncSettings();
       renderHome();
@@ -4189,6 +4307,23 @@
 
       const startHash = location.hash.replace("#","");
       if (VALID_ROUTES.includes(startHash)) routeTo(startHash, false);
+
+      (async () => {
+        const cfgRes = await api("get_public_config");
+        if (cfgRes.ok && cfgRes.config) applyCloudConfig(cfgRes.config);
+        if (customerToken) await refreshCustomerSession();
+        if (adminToken) {
+          const v = await api("verify_session");
+          if (v.ok) {
+            admUnlocked = true;
+            await loadAdminData(true);
+            if (!document.getElementById("view-admin").hidden) renderAdmin();
+          } else {
+            adminToken = "";
+            try { localStorage.removeItem(ADM_TOKEN_KEY); } catch {}
+          }
+        }
+      })();
     })();
   </script>
 </body>
